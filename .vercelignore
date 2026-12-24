@@ -1,0 +1,7 @@
+# only the site itself is uploaded
+source
+tools
+.venv
+.claude
+README.md
+.env*

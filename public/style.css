@@ -1,0 +1,292 @@
+@font-face {
+  font-family: "Barlow Condensed";
+  src: url("vendor/barlow-condensed-latin-800-normal.woff2") format("woff2");
+  font-weight: 800;
+  font-display: swap;
+}
+
+:root {
+  --ground: #1a0710;
+  --blush: #ffd3dc;
+  --rose: #ff5c86;
+  --track: #3f1626;
+  --tile: #2d0d1b;
+  --mono: Menlo, Consolas, "DejaVu Sans Mono", "Roboto Mono", monospace;
+}
+
+* { box-sizing: border-box; margin: 0; }
+
+html {
+  background: var(--ground);
+  color: var(--blush);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* The stage stays pinned while the picture shrinks into the dot. */
+.opening { height: 300vh; height: 300svh; }
+
+.stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+}
+
+#ascii { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+/* keeps the cue readable over whatever the video is doing */
+.stage::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 13rem;
+  background: linear-gradient(transparent, var(--ground) 78%);
+  pointer-events: none;
+  opacity: var(--cue, 1);
+}
+
+.cue {
+  position: absolute;
+  z-index: 1;
+  bottom: 0;
+  left: 50%;
+  translate: -50% 0;
+  display: grid;
+  justify-items: center;
+  gap: 0.9rem;
+  padding: 1rem 1.5rem env(safe-area-inset-bottom);
+  color: inherit;
+  font: 0.9375rem/1.2 var(--mono);
+  white-space: nowrap;
+  text-decoration: none;
+  opacity: var(--cue, 1);
+}
+
+.cue:hover { color: #fff; }
+.cue:focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }
+
+.cue-line {
+  position: relative;
+  width: 1px;
+  height: 3.5rem;
+  overflow: hidden;
+  background: rgb(255 211 220 / 0.25);
+}
+
+.cue-line::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: currentColor;
+  animation: fall 2.2s cubic-bezier(0.6, 0, 0.3, 1) infinite;
+}
+
+@keyframes fall {
+  from { transform: translateY(-100%); }
+  to { transform: translateY(100%); }
+}
+
+.line { position: absolute; top: 0; left: 0; width: 100%; overflow: visible; }
+.line path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.track { stroke: var(--track); }
+.progress { stroke: var(--rose); }
+.anchor { fill: var(--rose); }
+
+/* Starts exactly under the pinned stage, so the two lines meet. */
+.story {
+  position: relative;
+  margin-top: -100vh;
+  margin-top: -100svh;
+  overflow-x: clip;
+  visibility: hidden;
+}
+
+.story.live { visibility: visible; }
+
+.stops { list-style: none; padding: 0; }
+
+.stop { position: absolute; translate: -50% -50%; }
+
+.photo {
+  position: relative;
+  display: block;
+  width: 22vw;
+  height: auto;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: 1.25vw;
+  will-change: transform;
+}
+
+.heart {
+  width: 11vw;
+  aspect-ratio: 1;
+  padding: 2vw;
+  background: var(--tile);
+  fill: none;
+  stroke: var(--rose);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.note {
+  position: absolute;
+  top: 50%;
+  left: calc(100% + 3vw);
+  translate: 0 -50%;
+  width: 28vw;
+  display: grid;
+  gap: 1.3vw;
+}
+
+.big {
+  font: 800 3.6vw/1 "Barlow Condensed", sans-serif;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.small {
+  color: #eab0bd;
+  font: clamp(0.8125rem, 1.2vw, 1.375rem)/1.5 var(--mono);
+  text-wrap: pretty;
+}
+
+.stop.flip .note { left: auto; right: calc(100% + 3vw); text-align: right; }
+
+.finale .note {
+  top: calc(100% + 2.5vw);
+  left: 50%;
+  translate: -50% 0;
+  width: max-content;
+  text-align: center;
+}
+
+.finale .big { font-size: 6vw; }
+
+.w { display: inline-block; will-change: transform, filter, opacity; }
+
+/* Upright screens: the words sit under the photo, sized so both fit in one view. */
+@media (max-aspect-ratio: 4/5) {
+  .photo { width: min(62vw, 36vh); width: min(62vw, 36svh); border-radius: 1.125rem; }
+  .heart { width: min(24vw, 9rem); padding: min(5vw, 1.75rem); }
+  /* The ground colour hides the line where it passes behind the words. */
+  .note, .stop.flip .note {
+    top: 100%;
+    left: 50%;
+    right: auto;
+    translate: -50% 0;
+    width: min(84vw, 38rem);
+    gap: 0.75rem;
+    padding: 1.375rem 0;
+    text-align: center;
+    background: linear-gradient(transparent, var(--ground) 14% 88%, transparent);
+  }
+  .big { font-size: min(9.5vw, 4.6vh); font-size: min(9.5vw, 4.6svh); }
+  .small { font-size: clamp(0.8125rem, 3.9vw, 1.25rem); text-wrap: balance; }
+  .finale .note { width: max-content; background: none; }
+  .finale .big { font-size: min(13vw, 6rem); }
+}
+
+/* ---------- loader ---------- */
+
+.locked, .locked body { overflow: hidden; }
+
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  background: var(--ground);
+}
+
+/* Centred on the pinned stage, exactly where the picture blooms from. */
+.loader-heart {
+  position: absolute;
+  top: 50vh;
+  top: 50svh;
+  left: 50%;
+  translate: -50% -50%;
+  width: clamp(7rem, 16vmin, 11rem);
+  overflow: visible;
+  fill: none;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.loader-track { stroke: var(--track); }
+.loader-line { stroke: var(--rose); stroke-dasharray: 1; stroke-dashoffset: 1; }
+
+.loader-foot {
+  position: absolute;
+  top: calc(50vh + clamp(5rem, 11vmin, 8rem));
+  top: calc(50svh + clamp(5rem, 11vmin, 8rem));
+  display: grid;
+  justify-items: center;
+  gap: 0.875rem;
+  font: 0.9375rem/1.2 var(--mono);
+}
+
+.loader-count { height: 3.25rem; line-height: 3.25rem; font-variant-numeric: tabular-nums; }
+.loader-count[hidden] { display: none; }
+.loader-hint { color: #c98a9a; font-size: 0.8125rem; }
+
+.start {
+  height: 3.25rem;
+  padding: 0 2.25rem;
+  border: 0;
+  border-radius: 1.625rem;
+  background: var(--rose);
+  color: var(--ground);
+  font: 800 1.5rem/1 "Barlow Condensed", sans-serif;
+  text-transform: uppercase;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.start:hover { background: #ff7a9c; }
+.start:active { scale: 0.96; }
+.start:focus-visible, .sound:focus-visible { outline: 2px solid var(--blush); outline-offset: 3px; }
+
+.sound {
+  position: fixed;
+  z-index: 5;
+  top: calc(0.5rem + env(safe-area-inset-top));
+  right: calc(0.5rem + env(safe-area-inset-right));
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0.625rem;
+  border: 0;
+  border-radius: 50%;
+  background: var(--tile);
+  color: var(--blush);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.sound[hidden] { display: none; }
+.sound svg { display: block; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+.sound[aria-pressed="true"] .sound-mute, .sound[aria-pressed="false"] .sound-waves { display: none; }
+.sound:hover { color: #fff; }
+
+@media (prefers-reduced-motion: reduce) {
+  .opening { height: 100vh; height: 100svh; }
+  .line-stage { display: none; }
+  .story { margin-top: 0; visibility: visible; }
+  .cue-line::after { animation: none; }
+}
+
+/* Phones on their side: little height, so the cue gets out of the way. */
+@media (max-height: 30rem) and (min-aspect-ratio: 4/5) {
+  .cue { gap: 0.5rem; }
+  .cue-line { height: 1.5rem; }
+  .stage::after { height: 6rem; }
+  .loader-heart { top: 34svh; width: 5.5rem; }
+  .loader-foot { top: calc(34svh + 3.75rem); gap: 0.25rem; }
+}

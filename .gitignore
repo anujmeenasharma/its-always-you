@@ -1,0 +1,8 @@
+.venv/
+.claude/
+.vercel/
+.DS_Store
+# original footage stays on this machine; only the ASCII version is published
+source/
+.vercel
+.env*

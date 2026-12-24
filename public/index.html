@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en" class="locked">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#1a0710">
+  <title>For you</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23ff9db5' d='M16 28S3 20 3 11a7 7 0 0 1 13-3 7 7 0 0 1 13 3c0 9-13 17-13 17z'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <link rel="preload" href="vendor/barlow-condensed-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <script src="vendor/gsap.min.js" defer></script>
+  <script src="vendor/lenis.min.js" defer></script>
+  <script src="main.js" type="module"></script>
+</head>
+<body>
+  <div class="loader">
+    <svg class="loader-heart" viewBox="0 0 48 48" aria-hidden="true">
+      <path class="loader-track" d="M24 41S6 30 6 17.5A9.5 9.5 0 0 1 24 13a9.5 9.5 0 0 1 18 4.5C42 30 24 41 24 41z"/>
+      <path class="loader-line" pathLength="1" d="M24 41S6 30 6 17.5A9.5 9.5 0 0 1 24 13a9.5 9.5 0 0 1 18 4.5C42 30 24 41 24 41z"/>
+    </svg>
+    <div class="loader-foot">
+      <p class="loader-count" role="status">0%</p>
+      <button class="start" type="button" hidden>Start</button>
+      <p class="loader-hint">best with sound on</p>
+    </div>
+  </div>
+  <button class="sound" type="button" aria-label="Music" aria-pressed="true" hidden>
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/>
+      <path class="sound-waves" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/>
+      <path class="sound-mute" d="M16 9.5l5 5M21 9.5l-5 5"/>
+    </svg>
+  </button>
+
+  <main inert>
+    <section class="opening">
+      <div class="stage">
+        <canvas id="ascii" role="img" aria-label="Her smile, drawn entirely in text characters"></canvas>
+        <svg class="line line-stage" aria-hidden="true"><path class="track"/><circle class="anchor"/></svg>
+        <a class="cue" href="#story">
+          <span class="cue-text">scroll to explore more</span>
+          <span class="cue-line" aria-hidden="true"></span>
+        </a>
+      </div>
+    </section>
+
+    <section class="story" id="story">
+      <svg class="line" aria-hidden="true"><path class="track"/><path class="progress"/><circle class="anchor"/></svg>
+      <!-- Each stop is a photo, a big line and a smaller one under it. -->
+      <ol class="stops">
+        <li class="stop">
+          <img class="photo" src="photos/9.webp" width="3" height="4" alt="Our knees side by side under a table">
+          <div class="note">
+            <p class="big">The first time I sat this close to you.</p>
+            <p class="small">Suno&hellip; Tum zara kareeb raha karo, dur ki nazar kamjor hye meri &lt;3</p>
+          </div>
+        </li>
+        <li class="stop">
+          <img class="photo" src="photos/1.webp" width="3" height="4" alt="Close-up selfie, smiling softly">
+          <div class="note">
+            <p class="big">This smile fixes my whole day.</p>
+            <p class="small">They asked me for drugs, so I told them about your smile.</p>
+          </div>
+        </li>
+        <li class="stop">
+          <img class="photo" src="photos/3.webp" width="3" height="4" alt="Mirror selfie in a cream shirt and blue jeans">
+          <div class="note">
+            <p class="big">Jeans, a shirt, and suddenly it&rsquo;s an event.</p>
+            <p class="small">Jheel ko kehte hai lake. Why compare yourself with others when you are laakho mein ek ☺️</p>
+          </div>
+        </li>
+        <li class="stop">
+          <img class="photo" src="photos/4.webp" width="3" height="4" alt="Mirror selfie in a coral saree with a gold border">
+          <div class="note">
+            <p class="big">You wear a saree and I forget how to talk.</p>
+            <p class="small">Waqt puchu ya haal puchu. Tumse baat karni hai, aisa kya sawal puchu 👀❤️</p>
+          </div>
+        </li>
+        <li class="stop">
+          <img class="photo" src="photos/2.webp" width="3" height="4" alt="Sideways selfie with a tulip sticker">
+          <div class="note">
+            <p class="big">Even the tulips look jealous of you.</p>
+            <p class="small">If I flirt, blame your dimples&hellip;</p>
+          </div>
+        </li>
+        <li class="stop">
+          <img class="photo" src="photos/5.webp" width="3" height="4" alt="Mirror selfie in a shirt with a big bow at the collar">
+          <div class="note">
+            <p class="big">Cute bow. Cuter girl.</p>
+            <p class="small">I&rsquo;m bad at math but I can give you the value you deserve.</p>
+          </div>
+        </li>
+        <li class="stop">
+          <img class="photo" src="photos/6.webp" width="3" height="4" alt="Mirror selfie in the coral saree">
+          <div class="note">
+            <p class="big">I wish the mirror showed you what I see.</p>
+            <p class="small">Itni padhai likhai ka kya fayda, jab tum meri aankhein hi na padh pao..!!</p>
+          </div>
+        </li>
+        <li class="stop">
+          <img class="photo" src="photos/10.webp" width="3" height="4" alt="Black and white photo of a hand covered in mehndi">
+          <div class="note">
+            <p class="big">I could hold this hand forever.</p>
+            <p class="small">Tamilnadu se ho kya? Kyuki tumhe dekhe bina mujhe Chen-nai ata hai.</p>
+          </div>
+        </li>
+        <li class="stop">
+          <img class="photo" src="photos/7.webp" width="3" height="4" alt="Black and white mirror photo, a kiss on the cheek">
+          <div class="note">
+            <p class="big">Right here is my favourite place.</p>
+            <p class="small">If you were a pill, I&rsquo;d overdose.</p>
+          </div>
+        </li>
+        <li class="stop">
+          <img class="photo" src="photos/8.webp" width="3" height="4" alt="Mirror photo of the two of us kissing">
+          <div class="note">
+            <p class="big">If I could pause one moment, it&rsquo;d be this.</p>
+            <p class="small">Don&rsquo;t bite your own lips, you&rsquo;re so selfish. Lemme do it for you.</p>
+          </div>
+        </li>
+        <li class="stop finale">
+          <svg class="photo heart" viewBox="0 0 48 48" aria-hidden="true"><path pathLength="1" d="M24 41S6 30 6 17.5A9.5 9.5 0 0 1 24 13a9.5 9.5 0 0 1 18 4.5C42 30 24 41 24 41z"/></svg>
+          <div class="note"><p class="big">It&rsquo;s always you.</p></div>
+        </li>
+      </ol>
+    </section>
+  </main>
+</body>
+</html>
